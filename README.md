@@ -11,3 +11,5 @@ A game is listed when its repository is public and has one of these:
 - a working GitHub Pages site, which goes in the browser column
 
 The name shown is the first heading in the game's README.
+
+The pictures are each game's main screen, 960 by 540, in `images/`, named after the repository. A game without one there uses `screenshots/title.jpg` from its own repository, if it has it.

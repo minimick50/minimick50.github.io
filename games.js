@@ -14,11 +14,14 @@ const START = {
   'dirge-of-the-living': {name: 'Dirge of the Living', win: {branch: 'windows-build', file: null, run: 'run DirgeOfTheLiving.exe'}},
   'Zel-Sailing': {name: 'Gale Isles', win: {branch: 'downloads', file: 'GaleIsles-Windows.zip', run: 'run GaleIsles.exe'}, linux: {branch: 'downloads', file: 'GaleIsles-Linux.zip', run: 'run GaleIsles.x86_64'}},
   'hearthmoor': {name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
-  'movement-game': {name: 'Movement game', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
+  'movement-game': {name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
   'send-it': {name: 'Send It', win: {branch: 'downloads', file: 'SendIt-v3.3-Windows.zip', run: 'run SendIt.exe'}},
   'Terrashell': {name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}},
   'Tidelight': {name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}}
 };
+
+// Names that stay as they are, whatever the README says.
+const NAMES = {'movement-game': 'Movement Playground'};
 
 const BUILD_BRANCH = /^[^/]*(download|build|release|play|dist|windows|linux)[^/]*$/i;
 const BUILD_FOLDER = /^(play|builds?|downloads?|release|dist|windows|linux)$/i;
@@ -118,14 +121,17 @@ async function check(games) {
 
 const wrap = s => esc(s).replace(/(\/\/|[_/](?=\w))/g, '$1<wbr>').replace('.github', '<wbr>.github');
 const cell = (d, label) => `<td data-l="${label}">${d ? `<a href="${esc(d.url)}">${wrap(d.file || d.url)}</a>${d.run ? `<small>${esc(up(d.run))}</small>` : ''}` : ''}</td>`;
+const picture = (repo, name) => { const src = 'images/' + encodeURIComponent(repo) + '.webp';
+  return `<td class="pic"><a href="${src}"><img src="${src}" width="960" height="540" loading="lazy" alt="${esc(name)} main screen" data-spare="${esc(RAW + repo + '/HEAD/screenshots/title.jpg')}"></a></td>`; };
 const rows = document.getElementById('rows'), list = document.getElementById('list'), status = document.getElementById('status');
 
 function show(games, sure) {
   const all = Object.entries(games).filter(([, g]) => g.win || g.linux || g.web)
+    .map(([repo, g]) => [repo, {...g, name: NAMES[repo] || g.name}])
     .sort((a, b) => a[1].name.localeCompare(b[1].name, 'en'));
   const link = sure ? direct : lasting;
   const page = repo => SITE + repo + '/';
-  rows.innerHTML = all.map(([repo, g]) => `<tr><th scope="row"><a href="${esc(HUB + repo)}">${esc(g.name)}</a></th>`
+  rows.innerHTML = all.map(([repo, g]) => `<tr>${picture(repo, g.name)}<th scope="row"><a href="${esc(HUB + repo)}">${esc(g.name)}</a></th>`
     + cell(g.win && link(repo, g.win), 'Windows') + cell(g.linux && link(repo, g.linux), 'Linux')
     + cell(g.web && {url: page(repo)}, 'Browser') + '</tr>').join('');
   const line = (label, repo, d) => { const l = lasting(repo, d); return `${label} (${l.run}): ${l.url}`; };
@@ -135,6 +141,14 @@ function show(games, sure) {
     g.linux && line('Linux', repo, g.linux)].filter(Boolean).join('\n')).join('\n\n')
     + '\n\nUnzip a download before you run it. If Windows warns about an unknown publisher, choose More info, then Run anyway.';
 }
+
+// No picture here: try the one in the game's own repository, then leave the space empty.
+rows.addEventListener('error', e => {
+  const img = e.target, spare = img.dataset.spare;
+  if (!spare) return img.closest('.pic').replaceChildren();
+  delete img.dataset.spare;
+  img.src = img.parentElement.href = spare;
+}, true);
 
 const button = document.getElementById('copy');
 button.addEventListener('click', async () => {
