@@ -11,7 +11,7 @@ const FRESH = 5 * 60 * 1000;
 // Each has images/<name>.webp. mb is the size of boards/<name>.pdf, or 0 while there is no board; the column shows once there is one.
 const KEPT = {
   1505322093: {name: 'jax-and-pip-adventures', mb: 13},
-  1507824850: {name: 'bring-out-the-dead', mb: 0},
+  1507824850: {name: 'bring-out-the-dead', mb: 12},
   1506372676: {name: 'seaward-trials', mb: 16},
   1506374518: {name: 'hearthmoor', mb: 20},
   1507792279: {name: 'movement-playground', mb: 9},
