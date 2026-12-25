@@ -17,7 +17,7 @@ const KEPT = {
   1507792279: {name: 'movement-playground', mb: 9},
   1508007440: {name: 'windstream', mb: 15},
   1504835077: {name: 'terrashell', mb: 11},
-  1506383439: {name: 'tidelight', mb: 0}
+  1506383439: {name: 'tidelight', mb: 17}
 };
 
 // Shown straight away, and kept if GitHub can't be reached. After that the page works from what GitHub says.
