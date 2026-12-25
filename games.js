@@ -4,24 +4,34 @@ const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com/' + OWNER + '/';
 const HUB = 'https://github.com/' + OWNER + '/';
 const SITE = 'https://' + OWNER + '.github.io/';
-const STORE = 'minimick50-games-list-1';
+const STORE = 'minimick50-games-list-2';
 const FRESH = 5 * 60 * 1000;
+
+// Pictures and design boards kept on this site, by the repository's own number, which stays the same if it is renamed.
+// Each has images/<name>.webp. mb is the size of boards/<name>.pdf, or 0 while there is no board; the column shows once there is one.
+const KEPT = {
+  1505322093: {name: 'jax-and-pip-adventures', mb: 0},
+  1507824850: {name: 'bring-out-the-dead', mb: 0},
+  1506372676: {name: 'seaward-trials', mb: 0},
+  1506374518: {name: 'hearthmoor', mb: 0},
+  1507792279: {name: 'movement-playground', mb: 0},
+  1508007440: {name: 'windstream', mb: 0},
+  1504835077: {name: 'terrashell', mb: 0},
+  1506383439: {name: 'tidelight', mb: 0}
+};
 
 // Shown straight away, and kept if GitHub can't be reached. After that the page works from what GitHub says.
 // branch: where the build is kept. file: the zip on that branch, or null when the branch itself is the download.
 const START = {
-  'R-C': {name: 'Cosmic Courier', win: {branch: 'windows-build', file: 'CosmicCourier_Windows.zip', run: 'run CosmicCourier.exe'}},
-  'dirge-of-the-living': {name: 'Dirge of the Living', win: {branch: 'windows-build', file: null, run: 'run DirgeOfTheLiving.exe'}},
-  'Zel-Sailing': {name: 'Gale Isles', win: {branch: 'downloads', file: 'GaleIsles-Windows.zip', run: 'run GaleIsles.exe'}, linux: {branch: 'downloads', file: 'GaleIsles-Linux.zip', run: 'run GaleIsles.x86_64'}},
-  'hearthmoor': {name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
-  'movement-game': {name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
-  'send-it': {name: 'Send It', win: {branch: 'downloads', file: 'SendIt-v3.3-Windows.zip', run: 'run SendIt.exe'}},
-  'Terrashell': {name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}},
-  'Tidelight': {name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}}
+  'R-C': {id: 1505322093, name: 'Jax and Pip Adventures', win: {branch: 'windows-build', file: 'JaxAndPipAdventures_Windows.zip', run: 'run JaxAndPipAdventures.exe'}},
+  'dirge-of-the-living': {id: 1507824850, name: 'Bring Out the Dead', win: {branch: 'windows-build', file: null, run: 'run BringOutTheDead.exe'}},
+  'Seaward-Trials': {id: 1506372676, name: 'Seaward Trials', win: {branch: 'downloads', file: 'SeawardTrials-Windows.zip', run: 'run SeawardTrials.exe'}, linux: {branch: 'downloads', file: 'SeawardTrials-Linux.zip', run: 'run SeawardTrials.x86_64'}},
+  'hearthmoor': {id: 1506374518, name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
+  'movement-game': {id: 1507792279, name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
+  'send-it': {id: 1508007440, name: 'WindStream', win: {branch: 'downloads', file: 'WindStream-v3.9-Windows.zip', run: 'run WindStream.exe'}},
+  'Terrashell': {id: 1504835077, name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}},
+  'Tidelight': {id: 1506383439, name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}}
 };
-
-// Names that stay as they are, whatever the README says.
-const NAMES = {'movement-game': 'Movement Playground'};
 
 const BUILD_BRANCH = /^[^/]*(download|build|release|play|dist|windows|linux)[^/]*$/i;
 const BUILD_FOLDER = /^(play|builds?|downloads?|release|dist|windows|linux)$/i;
@@ -90,7 +100,7 @@ async function plays(info, old) {
 
 async function readGame(info, old) {
   const repo = info.name, web = await plays(info, old);
-  if (old.pushed === info.pushed_at) return {...old, web};
+  if (old.pushed === info.pushed_at) return {...old, id: info.id, web};
   const base = '/repos/' + OWNER + '/' + repo, main = info.default_branch;
   const [branches, name] = await Promise.all([api(base + '/branches?per_page=100'), readName(repo, main, old.name)]);
   const builds = branches.filter(b => b.name !== main && b.name !== 'gh-pages' && BUILD_BRANCH.test(b.name));
@@ -105,33 +115,39 @@ async function readGame(info, old) {
     for (const t of top) if (!found.win && !found.linux && t.type === 'tree' && BUILD_FOLDER.test(t.path))
       add(findBuilds((await api(base + '/git/trees/' + t.sha)).tree, main, t.path, old));
   }
-  return {name, web, ...found, seen, pushed: info.pushed_at};
+  return {id: info.id, name, web, ...found, seen, pushed: info.pushed_at};
 }
 
 async function check(games) {
   const repos = (await api('/users/' + OWNER + '/repos?per_page=100'))
     .filter(r => !r.fork && r.name.toLowerCase() !== (OWNER + '.github.io').toLowerCase());
-  const next = {}, missed = [];
+  const next = {}, missed = [], known = {};
+  for (const g of Object.values(games)) known[g.id] = g;
   await Promise.all(repos.map(async r => {
-    try { next[r.name] = await readGame(r, games[r.name] || {}); }
-    catch { if (games[r.name]) { next[r.name] = games[r.name]; missed.push(games[r.name].name); } else missed.push(r.name); }
+    const old = known[r.id];
+    try { next[r.name] = await readGame(r, old || {}); }
+    catch { if (old) next[r.name] = old; missed.push(old ? old.name : r.name); }
   }));
   return {next, missed};
 }
 
+const BOARDS = Object.values(KEPT).some(k => k.mb);
+if (BOARDS) document.querySelector('thead tr').insertAdjacentHTML('afterbegin', '<th scope="col">Story / Design board</th>');
+
 const wrap = s => esc(s).replace(/(\/\/|[_/](?=\w))/g, '$1<wbr>').replace('.github', '<wbr>.github');
 const cell = (d, label) => `<td data-l="${label}">${d ? `<a href="${esc(d.url)}">${wrap(d.file || d.url)}</a>${d.run ? `<small>${esc(up(d.run))}</small>` : ''}` : ''}</td>`;
-const picture = (repo, name) => { const src = 'images/' + encodeURIComponent(repo) + '.webp';
-  return `<td class="pic"><a href="${src}"><img src="${src}" width="960" height="540" loading="lazy" alt="${esc(name)} main screen" data-spare="${esc(RAW + repo + '/HEAD/screenshots/title.jpg')}"></a></td>`; };
+const board = g => { const k = KEPT[g.id];
+  return `<td class="book" data-l="Story">${k && k.mb ? `<a href="boards/${k.name}.pdf">Story / Design board</a><small>PDF, ${k.mb} MB</small>` : ''}</td>`; };
+const picture = (repo, g) => { const k = KEPT[g.id], spare = esc(RAW + repo + '/HEAD/screenshots/title.jpg'), src = k ? 'images/' + k.name + '.webp' : spare;
+  return `<td class="pic"><a href="${src}"><img src="${src}" width="960" height="540" loading="lazy" alt="${esc(g.name)} main screen"${k ? ` data-spare="${spare}"` : ''}></a></td>`; };
 const rows = document.getElementById('rows'), list = document.getElementById('list'), status = document.getElementById('status');
 
 function show(games, sure) {
   const all = Object.entries(games).filter(([, g]) => g.win || g.linux || g.web)
-    .map(([repo, g]) => [repo, {...g, name: NAMES[repo] || g.name}])
     .sort((a, b) => a[1].name.localeCompare(b[1].name, 'en'));
   const link = sure ? direct : lasting;
   const page = repo => SITE + repo + '/';
-  rows.innerHTML = all.map(([repo, g]) => `<tr>${picture(repo, g.name)}<th scope="row"><a href="${esc(HUB + repo)}">${esc(g.name)}</a></th>`
+  rows.innerHTML = all.map(([repo, g]) => `<tr>${BOARDS ? board(g) : ''}${picture(repo, g)}<th scope="row"><a href="${esc(HUB + repo)}">${esc(g.name)}</a></th>`
     + cell(g.win && link(repo, g.win), 'Windows') + cell(g.linux && link(repo, g.linux), 'Linux')
     + cell(g.web && {url: page(repo)}, 'Browser') + '</tr>').join('');
   const line = (label, repo, d) => { const l = lasting(repo, d); return `${label} (${l.run}): ${l.url}`; };
