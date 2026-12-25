@@ -10,12 +10,12 @@ const FRESH = 5 * 60 * 1000;
 // Pictures and design boards kept on this site, by the repository's own number, which stays the same if it is renamed.
 // Each has images/<name>.webp. mb is the size of boards/<name>.pdf, or 0 while there is no board; the column shows once there is one.
 const KEPT = {
-  1505322093: {name: 'jax-and-pip-adventures', mb: 0},
+  1505322093: {name: 'jax-and-pip-adventures', mb: 13},
   1507824850: {name: 'bring-out-the-dead', mb: 0},
-  1506372676: {name: 'seaward-trials', mb: 0},
-  1506374518: {name: 'hearthmoor', mb: 0},
+  1506372676: {name: 'seaward-trials', mb: 16},
+  1506374518: {name: 'hearthmoor', mb: 20},
   1507792279: {name: 'movement-playground', mb: 0},
-  1508007440: {name: 'windstream', mb: 0},
+  1508007440: {name: 'windstream', mb: 15},
   1504835077: {name: 'terrashell', mb: 0},
   1506383439: {name: 'tidelight', mb: 0}
 };

@@ -13,3 +13,5 @@ A game is listed when its repository is public and has one of these:
 The name shown is the first heading in the game's README.
 
 The pictures are each game's main screen, 960 by 540, in `images/`, named after the game. `KEPT` at the top of `games.js` says which game each belongs to, by the repository's number, so renaming a repository doesn't lose its picture. A game that isn't in `KEPT` uses `screenshots/title.jpg` from its own repository, if it has it.
+
+The story and design boards are PDFs in `boards/`, named the same way. `KEPT` holds each one's size in MB, and a game with 0 there has no board yet. The boards and pictures don't update themselves.
