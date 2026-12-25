@@ -73,6 +73,6 @@ th[scope=row]{order:-1}
 <div class="send"><h2>List to send to friends</h2><button id="copy" type="button">Copy list</button></div>
 <pre id="list" tabindex="0"></pre>
 </main>
-<script src="games.js"></script>
+<script>document.body.append(Object.assign(document.createElement('script'), {src: 'games.js?' + Math.floor(Date.now() / 60000)}))</script>
 </body>
 </html>
