@@ -16,7 +16,7 @@ const KEPT = {
   1506374518: {name: 'hearthmoor', mb: 20},
   1507792279: {name: 'movement-playground', mb: 0},
   1508007440: {name: 'windstream', mb: 15},
-  1504835077: {name: 'terrashell', mb: 0},
+  1504835077: {name: 'terrashell', mb: 11},
   1506383439: {name: 'tidelight', mb: 0}
 };
 
