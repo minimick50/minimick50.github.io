@@ -4,7 +4,7 @@ const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com/' + OWNER + '/';
 const HUB = 'https://github.com/' + OWNER + '/';
 const SITE = 'https://' + OWNER + '.github.io/';
-const STORE = 'minimick50-games-list-3';
+const STORE = 'minimick50-games-list-4';
 const FRESH = 5 * 60 * 1000;
 
 // Pictures and design boards kept on this site, by the repository's own number, which stays the same if it is renamed.
@@ -24,7 +24,7 @@ const KEPT = {
 // branch: where the build is kept. file: the zip on that branch, or null when the branch itself is the download.
 // part2: the second zip of a game that is too big for one, unzipped into the same folder.
 const START = {
-  'R-C': {id: 1505322093, name: 'Jax and Pip Adventures', win: {branch: 'windows-build', file: 'JaxAndPipAdventures_Windows.zip', part2: 'JaxAndPipAdventures_Windows_Part2.zip', run: 'run JaxAndPipAdventures.exe'}, linux: {branch: 'linux-build', file: 'JaxAndPipAdventures_Linux.zip', part2: 'JaxAndPipAdventures_Linux_Part2.zip', run: 'run JaxAndPipAdventures.x86_64'}},
+  'R-C': {id: 1505322093, name: 'Jax and Pip Adventures', win: {branch: 'play-windows', file: null, run: 'run JaxAndPipAdventures.exe'}, linux: {branch: 'play-linux', file: null, run: 'run JaxAndPipAdventures.x86_64'}},
   'dirge-of-the-living': {id: 1507824850, name: 'Bring Out the Dead', win: {branch: 'windows-build', file: null, run: 'run BringOutTheDead.exe'}, linux: {branch: 'linux-build', file: null, run: 'run BringOutTheDead.x86_64'}},
   'Seaward-Trials': {id: 1506372676, name: 'Seaward Trials', win: {branch: 'downloads', file: 'SeawardTrials-Windows.zip', run: 'run SeawardTrials.exe'}, linux: {branch: 'downloads', file: 'SeawardTrials-Linux.zip', run: 'run SeawardTrials.x86_64'}},
   'hearthmoor': {id: 1506374518, name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
@@ -110,7 +110,8 @@ async function readGame(info, old) {
   const [branches, name] = await Promise.all([api(base + '/branches?per_page=100'), readName(repo, main, old.name)]);
   const builds = branches.filter(b => b.name !== main && b.name !== 'gh-pages' && BUILD_BRANCH.test(b.name));
   const found = {win: null, linux: null};
-  const add = f => { found.win = found.win || f.win; found.linux = found.linux || f.linux; };
+  // One download is better than two parts of one.
+  const add = f => { for (const k of ['win', 'linux']) if (f[k] && (!found[k] || (found[k].part2 && !f[k].part2))) found[k] = f[k]; };
   const seen = builds.map(b => b.name + ' ' + b.commit.sha).join();
   if (seen && seen === old.seen) add(old);
   else for (const b of builds) add(findBuilds((await api(base + '/git/trees/' + encodeURIComponent(b.name))).tree, b.name, '', old));
