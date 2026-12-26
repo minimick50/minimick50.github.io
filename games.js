@@ -29,7 +29,7 @@ const START = {
   'hearthmoor': {id: 1506374518, name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
   'movement-game': {id: 1507792279, name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
   'send-it': {id: 1508007440, name: 'WindStream', win: {branch: 'downloads', file: 'WindStream-v3.9-Windows.zip', run: 'run WindStream.exe'}},
-  'Terrashell': {id: 1504835077, name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}},
+  'Terrashell': {id: 1504835077, name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}, linux: {branch: 'play-linux', file: null, run: 'run Terrashell.x86_64'}},
   'Tidelight': {id: 1506383439, name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}}
 };
 
