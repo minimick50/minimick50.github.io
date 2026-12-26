@@ -31,7 +31,7 @@ const START = {
   'movement-game': {id: 1507792279, name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}},
   'send-it': {id: 1508007440, name: 'WindStream', win: {branch: 'downloads', file: 'WindStream-v3.9-Windows.zip', run: 'run WindStream.exe'}},
   'Terrashell': {id: 1504835077, name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}, linux: {branch: 'play-linux', file: null, run: 'run Terrashell.x86_64'}},
-  'Tidelight': {id: 1506383439, name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}}
+  'Tidelight': {id: 1506383439, name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}, linux: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.x86_64'}}
 };
 
 const BUILD_BRANCH = /^[^/]*(download|build|release|play|dist|windows|linux)[^/]*$/i;
