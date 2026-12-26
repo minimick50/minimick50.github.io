@@ -25,7 +25,7 @@ const KEPT = {
 // part2: the second zip of a game that is too big for one, unzipped into the same folder.
 const START = {
   'R-C': {id: 1505322093, name: 'Jax and Pip Adventures', win: {branch: 'windows-build', file: 'JaxAndPipAdventures_Windows.zip', part2: 'JaxAndPipAdventures_Windows_Part2.zip', run: 'run JaxAndPipAdventures.exe'}, linux: {branch: 'linux-build', file: 'JaxAndPipAdventures_Linux.zip', part2: 'JaxAndPipAdventures_Linux_Part2.zip', run: 'run JaxAndPipAdventures.x86_64'}},
-  'dirge-of-the-living': {id: 1507824850, name: 'Bring Out the Dead', win: {branch: 'windows-build', file: null, run: 'run BringOutTheDead.exe'}},
+  'dirge-of-the-living': {id: 1507824850, name: 'Bring Out the Dead', win: {branch: 'windows-build', file: null, run: 'run BringOutTheDead.exe'}, linux: {branch: 'linux-build', file: null, run: 'run BringOutTheDead.x86_64'}},
   'Seaward-Trials': {id: 1506372676, name: 'Seaward Trials', win: {branch: 'downloads', file: 'SeawardTrials-Windows.zip', run: 'run SeawardTrials.exe'}, linux: {branch: 'downloads', file: 'SeawardTrials-Linux.zip', run: 'run SeawardTrials.x86_64'}},
   'hearthmoor': {id: 1506374518, name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
   'movement-game': {id: 1507792279, name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}, linux: {branch: 'linux-build', file: 'MovementPlayground-Linux.zip', run: 'run MovementPlayground.x86_64'}},
