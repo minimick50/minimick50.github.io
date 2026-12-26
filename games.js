@@ -4,7 +4,7 @@ const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com/' + OWNER + '/';
 const HUB = 'https://github.com/' + OWNER + '/';
 const SITE = 'https://' + OWNER + '.github.io/';
-const STORE = 'minimick50-games-list-2';
+const STORE = 'minimick50-games-list-3';
 const FRESH = 5 * 60 * 1000;
 
 // Pictures and design boards kept on this site, by the repository's own number, which stays the same if it is renamed.
@@ -29,7 +29,7 @@ const START = {
   'Seaward-Trials': {id: 1506372676, name: 'Seaward Trials', win: {branch: 'downloads', file: 'SeawardTrials-Windows.zip', run: 'run SeawardTrials.exe'}, linux: {branch: 'downloads', file: 'SeawardTrials-Linux.zip', run: 'run SeawardTrials.x86_64'}},
   'hearthmoor': {id: 1506374518, name: 'Hearthmoor', win: {branch: 'downloads', file: 'hearthmoor-windows.zip', run: 'run Hearthmoor.exe'}, linux: {branch: 'downloads', file: 'hearthmoor-linux.zip', run: 'run Hearthmoor.x86_64'}, web: true},
   'movement-game': {id: 1507792279, name: 'Movement Playground', win: {branch: 'windows-build', file: 'MovementPlayground-Windows.zip', run: 'run MovementPlayground.exe'}, linux: {branch: 'linux-build', file: 'MovementPlayground-Linux.zip', run: 'run MovementPlayground.x86_64'}},
-  'send-it': {id: 1508007440, name: 'WindStream', win: {branch: 'downloads', file: 'WindStream-v3.9-Windows.zip', run: 'run WindStream.exe'}},
+  'send-it': {id: 1508007440, name: 'WindStream', win: {branch: 'downloads', file: 'WindStream-Windows.zip', run: 'run WindStream.exe'}, linux: {branch: 'downloads', file: 'WindStream-Linux.zip', run: 'run WindStream.x86_64'}},
   'Terrashell': {id: 1504835077, name: 'Terrashell', win: {branch: 'play', file: null, run: 'run PLAY.bat'}, linux: {branch: 'play-linux', file: null, run: 'run Terrashell.x86_64'}},
   'Tidelight': {id: 1506383439, name: 'Tidelight', win: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.exe'}, linux: {branch: 'main', file: null, run: 'open the PLAY folder and run Tidelight.x86_64'}}
 };
